@@ -242,13 +242,13 @@ export default function Exp09() {
         <GlassCard className="relative w-full overflow-hidden mb-6" style={{ aspectRatio: "16 / 7" }}>
           <canvas ref={canvasRef} tabIndex={0} className="absolute inset-0 w-full h-full outline-none cursor-crosshair" />
           <div className="absolute top-3 left-3 z-10 flex gap-3 text-xs font-mono">
-            <span className="glass-pill px-3 py-1.5">Score: {score}</span>
-            <span className="glass-pill px-3 py-1.5">Combo: x{combo}</span>
-            <span className="glass-pill px-3 py-1.5">Best: {best}</span>
+            <span className="modern-pill px-3 py-1.5">Score: {score}</span>
+            <span className="modern-pill px-3 py-1.5">Combo: x{combo}</span>
+            <span className="modern-pill px-3 py-1.5">Best: {best}</span>
           </div>
           <div className="absolute top-3 right-3 flex gap-2 z-10">
-            <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-            <button onClick={() => resetRef.current()} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
+            <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+            <button onClick={() => resetRef.current()} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
           </div>
           {/* on-screen controls */}
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-2">
@@ -261,14 +261,14 @@ export default function Exp09() {
               <button key={b.code} onPointerDown={() => {
                 const ev = new KeyboardEvent("keydown", { code: b.code });
                 window.dispatchEvent(ev);
-              }} className="glass-pill w-10 h-10 rounded-full flex items-center justify-center text-sm">{b.label}</button>
+              }} className="modern-pill w-10 h-10 rounded-full flex items-center justify-center text-sm">{b.label}</button>
             ))}
           </div>
         </GlassCard>
         <div className="grid md:grid-cols-2 gap-6">
           <GlassCard className="p-5">
             <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-            <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
+            <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
           </GlassCard>
           <GlassCard className="p-5">
             <h3 className="font-semibold mb-3 text-sm">Controls</h3>

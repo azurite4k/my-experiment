@@ -251,24 +251,24 @@ export default function Exp10() {
             <GlassCard className="relative h-[420px] md:h-[480px] overflow-hidden relative isolate">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-crosshair" />
               <div className="absolute top-3 right-3 flex gap-2 z-10">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-                <button onClick={genMaze} className="glass-pill px-3 py-1.5 text-xs">Maze</button>
-                <button onClick={startRace} className="glass-pill px-3 py-1.5 text-xs">{running ? "Racing..." : "Race"}</button>
-                <button onClick={resetAll} className="glass-pill px-3 py-1.5 text-xs"><RotateCcw size={12} /></button>
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+                <button onClick={genMaze} className="modern-pill px-3 py-1.5 text-xs">Maze</button>
+                <button onClick={startRace} className="modern-pill px-3 py-1.5 text-xs">{running ? "Racing..." : "Race"}</button>
+                <button onClick={resetAll} className="modern-pill px-3 py-1.5 text-xs"><RotateCcw size={12} /></button>
               </div>
             </GlassCard>
           </div>
           <div className="flex flex-col gap-4">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
             </GlassCard>
             <GlassCard className="p-5">
               <h3 className="font-semibold mb-3 text-sm">Live Telemetry</h3>
               <div className="grid grid-cols-3 gap-2 text-xs font-mono">
-                <div className="liquid-glass p-2 rounded-lg text-center"><div className="text-cyan-300">A*</div><div>Visited: {stats.astar.visited}</div></div>
-                <div className="liquid-glass p-2 rounded-lg text-center"><div className="text-fuchsia-300">Dijkstra</div><div>Visited: {stats.dijkstra.visited}</div></div>
-                <div className="liquid-glass p-2 rounded-lg text-center"><div className="text-yellow-300">BFS</div><div>Visited: {stats.bfs.visited}</div></div>
+                <div className="modern-button-ghost p-2 rounded-lg text-center"><div className="text-cyan-300">A*</div><div>Visited: {stats.astar.visited}</div></div>
+                <div className="modern-button-ghost p-2 rounded-lg text-center"><div className="text-fuchsia-300">Dijkstra</div><div>Visited: {stats.dijkstra.visited}</div></div>
+                <div className="modern-button-ghost p-2 rounded-lg text-center"><div className="text-yellow-300">BFS</div><div>Visited: {stats.bfs.visited}</div></div>
               </div>
               <div className="mt-3 text-xs text-white/50">Click & drag on grid to draw/erase walls.</div>
             </GlassCard>

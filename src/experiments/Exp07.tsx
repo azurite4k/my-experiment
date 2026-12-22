@@ -176,15 +176,15 @@ export default function Exp07() {
             <GlassCard className="relative h-[420px] md:h-[480px] overflow-hidden relative isolate">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-crosshair" />
               <div className="absolute top-3 right-3 flex gap-2">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-                <button onClick={() => { surgeRef.current = 1; }} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Zap size={12} /> Surge</button>
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+                <button onClick={() => { surgeRef.current = 1; }} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Zap size={12} /> Surge</button>
               </div>
             </GlassCard>
           </div>
           <div className="flex flex-col gap-4">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
             </GlassCard>
             <GlassCard className="p-5">
               <h3 className="font-semibold mb-3 text-sm">Live Controls</h3>
@@ -193,8 +193,8 @@ export default function Exp07() {
               <label className="block text-xs text-white/60 mb-1 mt-3">Branch Chaos</label>
               <input type="range" min={0.1} max={1} step={0.01} value={chaos} onChange={(e) => setChaos(+e.target.value)} className="w-full" />
               <div className="flex gap-2 mt-4">
-                <button onClick={() => { surgeRef.current = 1; }} className="flex-1 liquid-glass px-3 py-2 rounded-full text-xs font-medium">Trigger Arc Surge</button>
-                <button onClick={toggleMute} className="flex-1 liquid-glass px-3 py-2 rounded-full text-xs font-medium flex items-center justify-center gap-1">{muted ? <VolumeX size={14} /> : <Volume2 size={14} />} {muted ? "Unlock" : "Mute"}</button>
+                <button onClick={() => { surgeRef.current = 1; }} className="flex-1 modern-button-ghost px-3 py-2 rounded-full text-xs font-medium">Trigger Arc Surge</button>
+                <button onClick={toggleMute} className="flex-1 modern-button-ghost px-3 py-2 rounded-full text-xs font-medium flex items-center justify-center gap-1">{muted ? <VolumeX size={14} /> : <Volume2 size={14} />} {muted ? "Unlock" : "Mute"}</button>
               </div>
             </GlassCard>
           </div>

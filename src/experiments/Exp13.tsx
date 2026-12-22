@@ -160,26 +160,26 @@ export default function Exp13() {
             <GlassCard className="relative h-[420px] md:h-[480px] overflow-hidden relative isolate">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-grab" />
               <div className="absolute top-3 right-3 flex gap-2">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-                <button onClick={() => {}} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+                <button onClick={() => {}} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
               </div>
             </GlassCard>
           </div>
           <div className="flex flex-col gap-4">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
             </GlassCard>
             <GlassCard className="p-5">
               <h3 className="font-semibold mb-3 text-sm">Attractor Preset</h3>
               <div className="flex flex-wrap gap-2 mb-3">
                 {["Lorenz", "Aizawa", "Halvorsen"].map((a) => (
-                  <button key={a} onClick={() => setAttractor(a)} className={`liquid-glass px-3 py-1.5 rounded-full text-xs font-medium ${attractor === a ? "ring-2 ring-cyan-400" : ""}`}>{a}</button>
+                  <button key={a} onClick={() => setAttractor(a)} className={`modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium ${attractor === a ? "ring-2 ring-cyan-400" : ""}`}>{a}</button>
                 ))}
               </div>
               <label className="block text-xs text-white/60 mb-1">Trail Length</label>
               <input type="range" min={50} max={800} step={10} value={trail} onChange={(e) => setTrail(+e.target.value)} className="w-full" />
-              <button onClick={() => setAutoSpin((v) => !v)} className={`mt-3 w-full liquid-glass px-3 py-2 rounded-full text-xs font-medium ${autoSpin ? "ring-2 ring-cyan-400" : ""}`}>Auto Turntable</button>
+              <button onClick={() => setAutoSpin((v) => !v)} className={`mt-3 w-full modern-button-ghost px-3 py-2 rounded-full text-xs font-medium ${autoSpin ? "ring-2 ring-cyan-400" : ""}`}>Auto Turntable</button>
             </GlassCard>
           </div>
         </div>

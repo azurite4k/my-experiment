@@ -301,15 +301,15 @@ export default function Exp01() {
             <GlassCard className="relative h-[420px] md:h-[480px] overflow-hidden relative isolate">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-crosshair" />
               {/* corner HUD */}
-              <div className="absolute top-3 left-3 z-10 glass-pill px-3 py-2 text-[10px] font-mono text-white/80 space-y-0.5">
+              <div className="absolute top-3 left-3 z-10 modern-pill px-3 py-2 text-[10px] font-mono text-white/80 space-y-0.5">
                 <div>RIPPLES: {hud.ripples}</div>
                 <div>CURSOR: {hud.mx}, {hud.my}</div>
               </div>
               <div className="absolute top-3 right-3 flex gap-2">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1">
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1">
                   <Maximize2 size={12} /> Expand
                 </button>
-                <button onClick={() => resetRef.current()} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1">
+                <button onClick={() => resetRef.current()} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1">
                   <RotateCcw size={12} /> Reset
                 </button>
               </div>
@@ -319,7 +319,7 @@ export default function Exp01() {
           <div className="flex flex-col gap-4">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">
                 Inspect Idea & Tech
               </motion.button>
             </GlassCard>
@@ -328,12 +328,12 @@ export default function Exp01() {
               <h3 className="font-semibold mb-3 text-sm">Live Controls</h3>
               <div className="flex flex-wrap gap-1 mb-3">
                 {["Water Droplet", "Chromatic Prism", "Gravitational Lens"].map((p) => (
-                  <button key={p} onClick={() => setLensPreset(p)} className={`px-2 py-1 rounded-full text-[10px] liquid-glass ${lensPreset === p ? "ring-1 ring-cyan-400" : ""}`}>{p}</button>
+                  <button key={p} onClick={() => setLensPreset(p)} className={`px-2 py-1 rounded-full text-[10px] modern-button-ghost ${lensPreset === p ? "ring-1 ring-cyan-400" : ""}`}>{p}</button>
                 ))}
               </div>
               <div className="flex flex-wrap gap-1 mb-3">
                 {["Neon Grid", "Aurora Plasma", "Constellation"].map((p) => (
-                  <button key={p} onClick={() => setBackdrop(p)} className={`px-2 py-1 rounded-full text-[10px] liquid-glass ${backdrop === p ? "ring-1 ring-cyan-400" : ""}`}>{p}</button>
+                  <button key={p} onClick={() => setBackdrop(p)} className={`px-2 py-1 rounded-full text-[10px] modern-button-ghost ${backdrop === p ? "ring-1 ring-cyan-400" : ""}`}>{p}</button>
                 ))}
               </div>
               <label className="block text-xs text-white/60 mb-1">Viscosity</label>
@@ -342,7 +342,7 @@ export default function Exp01() {
               <input type="range" min={0} max={1} step={0.01} value={refraction} onChange={(e) => setRefraction(+e.target.value)} className="w-full" />
               <label className="block text-xs text-white/60 mb-1 mt-3">Color Shift</label>
               <input type="range" min={0} max={1} step={0.01} value={colorShift} onChange={(e) => setColorShift(+e.target.value)} className="w-full" />
-              <button onClick={pulse} className="mt-4 w-full liquid-glass px-4 py-2 rounded-full text-sm font-medium">
+              <button onClick={pulse} className="mt-4 w-full modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">
                 Pulse Shockwave
               </button>
             </GlassCard>

@@ -2,14 +2,15 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 
+interface TelemetryHUDProps {
+  section?: string;
+}
 
-export default function TelemetryHUD() {
+export default function TelemetryHUD({ section = "Intro" }: TelemetryHUDProps) {
   const [fps, setFps] = useState(60);
-  const [section, setSection] = useState("Intro");
   const [droneOn, setDroneOn] = useState(false);
   const audioRef = useRef<{ ctx: AudioContext; nodes: AudioNode[] } | null>(null);
 
-  // FPS smoothing
   useEffect(() => {
     let frames = 0;
     let last = performance.now();
@@ -30,27 +31,6 @@ export default function TelemetryHUD() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // active section
-  useEffect(() => {
-    const onScroll = () => {
-      const mid = window.scrollY + window.innerHeight * 0.4;
-      const ids = ["hero", "exp-01", "exp-02", "exp-03", "exp-04", "exp-05", "exp-06", "exp-07", "exp-08", "exp-09", "exp-10", "exp-11", "exp-12", "exp-13", "exp-14", "exp-15", "exp-16", "exp-17", "exp-18", "exp-19", "exp-20"];
-      let best = "hero", bestDist = Infinity;
-      ids.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        const d = Math.abs(top - mid);
-        if (d < bestDist) { bestDist = d; best = id; }
-      });
-      const label = best === "hero" ? "Intro" : best.toUpperCase().replace("-", " ");
-      setSection(label);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   const startDrone = useCallback(() => {
     if (audioRef.current) return;
     const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -58,7 +38,6 @@ export default function TelemetryHUD() {
     const master = ctx.createGain();
     master.gain.value = 0.0;
     master.gain.linearRampToValueAtTime(0.08, ctx.currentTime + 2);
-    // C minor pad: C3 Eb3 G3
     const freqs = [130.81, 155.56, 196.0];
     const nodes: AudioNode[] = [master];
     freqs.forEach((f, i) => {
@@ -104,14 +83,14 @@ export default function TelemetryHUD() {
   }, [toggleDrone]);
 
   return (
-    <div className="fixed bottom-4 right-4 z-40">
-      <div className="glass-pill px-3 py-2 rounded-full flex items-center gap-3 text-xs font-mono text-white/80">
+    <div className="fixed bottom-24 left-4 z-40 hidden sm:block">
+      <div className="modern-pill px-3 py-2 flex items-center gap-3 text-xs font-mono text-white/60">
         <span>{fps} FPS</span>
-        <span className="text-white/40">|</span>
+        <span className="text-white/20">|</span>
         <span>{section}</span>
         <button
           onClick={toggleDrone}
-          className={`ml-1 px-2 py-0.5 rounded-full text-[10px] ${droneOn ? "bg-cyan-500/30 text-cyan-200" : "bg-white/5 text-white/60"}`}
+          className={`ml-1 px-2 py-0.5 rounded-full text-[10px] transition ${droneOn ? "bg-indigo-500/30 text-indigo-300" : "bg-white/5 text-white/40 hover:bg-white/10"}`}
         >
           {droneOn ? "Drone ON" : "Drone"}
         </button>

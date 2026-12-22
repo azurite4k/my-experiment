@@ -233,25 +233,25 @@ export default function Exp11() {
           <div className="flex flex-col gap-4">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
             </GlassCard>
             <GlassCard className="p-5">
               <h3 className="font-semibold mb-3 text-sm">Mode</h3>
               <div className="flex gap-2 mb-4">
-                <button onClick={() => setMode("wind")} className={`flex-1 liquid-glass px-3 py-2 rounded-full text-xs font-medium ${mode === "wind" ? "ring-2 ring-cyan-400" : ""}`}>Wind & Drag</button>
-                <button onClick={() => setMode("slicer")} className={`flex-1 liquid-glass px-3 py-2 rounded-full text-xs font-medium ${mode === "slicer" ? "ring-2 ring-cyan-400" : ""}`}>Laser Slicer</button>
+                <button onClick={() => setMode("wind")} className={`flex-1 modern-button-ghost px-3 py-2 rounded-full text-xs font-medium ${mode === "wind" ? "ring-2 ring-cyan-400" : ""}`}>Wind & Drag</button>
+                <button onClick={() => setMode("slicer")} className={`flex-1 modern-button-ghost px-3 py-2 rounded-full text-xs font-medium ${mode === "slicer" ? "ring-2 ring-cyan-400" : ""}`}>Laser Slicer</button>
               </div>
               <label className="block text-xs text-white/60 mb-1">Gravity: {gravity.toFixed(2)}</label>
               <input type="range" min={0} max={1.5} step={0.01} value={gravity} onChange={(e) => setGravity(+e.target.value)} className="w-full" />
-              <button onClick={() => resetRef.current()} className="mt-4 w-full liquid-glass px-4 py-2 rounded-full text-sm font-medium">Restore Mesh</button>
+              <button onClick={() => resetRef.current()} className="mt-4 w-full modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Restore Mesh</button>
             </GlassCard>
           </div>
           <div className="order-first md:order-none">
             <GlassCard className="relative h-[420px] md:h-[480px] overflow-hidden relative isolate">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-crosshair" />
               <div className="absolute top-3 right-3 flex gap-2">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-                <button onClick={() => resetRef.current()} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+                <button onClick={() => resetRef.current()} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
               </div>
             </GlassCard>
           </div>

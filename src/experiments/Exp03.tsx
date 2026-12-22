@@ -587,17 +587,17 @@ export default function Exp03() {
         <GlassCard className="relative w-full overflow-hidden mb-6 relative isolate" style={{ aspectRatio: "16 / 7" }}>
           <canvas ref={canvasRef} tabIndex={0} className="absolute inset-0 w-full h-full outline-none cursor-crosshair" />
           <div className="absolute top-3 right-3 flex gap-2 z-10">
-            <button onClick={() => setMode((m) => m === "sandbox" ? "arcade" : "sandbox")} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1">
+            <button onClick={() => setMode((m) => m === "sandbox" ? "arcade" : "sandbox")} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1">
               <Gamepad2 size={12} /> {mode === "sandbox" ? "Arcade Mode" : "Sandbox Mode"}
             </button>
-            <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-            <button onClick={() => resetRef.current()} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
+            <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+            <button onClick={() => resetRef.current()} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
           </div>
           {mode === "arcade" && (
             <div className="absolute top-3 left-3 z-10 flex gap-3 text-xs font-mono">
-              <span className="glass-pill px-3 py-1.5">Score: {score}</span>
-              <span className="glass-pill px-3 py-1.5">Combo: x{combo}</span>
-              <span className="glass-pill px-3 py-1.5">Best: {best}</span>
+              <span className="modern-pill px-3 py-1.5">Score: {score}</span>
+              <span className="modern-pill px-3 py-1.5">Combo: x{combo}</span>
+              <span className="modern-pill px-3 py-1.5">Best: {best}</span>
             </div>
           )}
         </GlassCard>
@@ -605,7 +605,7 @@ export default function Exp03() {
         <div className="grid md:grid-cols-2 gap-6">
           <GlassCard className="p-5">
             <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-            <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">
+            <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">
               Inspect Idea & Tech
             </motion.button>
             <div className="mt-4 text-xs text-white/50">
@@ -615,25 +615,25 @@ export default function Exp03() {
           <GlassCard className="p-5">
             <h3 className="font-semibold mb-3 text-sm">Live Telemetry</h3>
             <div className="grid grid-cols-3 gap-3 text-center">
-              <div className="liquid-glass p-3 rounded-xl">
+              <div className="modern-button-ghost p-3 rounded-xl">
                 <div className="text-2xl font-bold">{score}</div>
                 <div className="text-xs text-white/50">Score</div>
               </div>
-              <div className="liquid-glass p-3 rounded-xl">
+              <div className="modern-button-ghost p-3 rounded-xl">
                 <div className="text-2xl font-bold">x{combo}</div>
                 <div className="text-xs text-white/50">Combo</div>
               </div>
-              <div className="liquid-glass p-3 rounded-xl">
+              <div className="modern-button-ghost p-3 rounded-xl">
                 <div className="text-2xl font-bold">{best}</div>
                 <div className="text-xs text-white/50">Best</div>
               </div>
             </div>
             <div className="flex flex-wrap gap-2 mt-3">
               {["Binary Dance", "Solar System", "Chaos Slingshot"].map((p) => (
-                <button key={p} onClick={() => { const fn = (window as unknown as { __exp03_preset?: (n: string) => void }).__exp03_preset; if (fn) fn(p); }} className="liquid-glass px-3 py-1.5 rounded-full text-xs font-medium">{p}</button>
+                <button key={p} onClick={() => { const fn = (window as unknown as { __exp03_preset?: (n: string) => void }).__exp03_preset; if (fn) fn(p); }} className="modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium">{p}</button>
               ))}
             </div>
-            <button onClick={() => setMode((m) => m === "sandbox" ? "arcade" : "sandbox")} className="mt-4 w-full liquid-glass px-4 py-2 rounded-full text-sm font-medium">
+            <button onClick={() => setMode((m) => m === "sandbox" ? "arcade" : "sandbox")} className="mt-4 w-full modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">
               Toggle Mini-Arcade: Void Collector
             </button>
           </GlassCard>

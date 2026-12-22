@@ -4,14 +4,23 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 import { EXPERIMENT_REGISTRY } from "@/experiments/registry";
+import type { AppTab } from "@/components/BottomNav";
 
 interface Props {
   open: boolean;
   onClose: () => void;
   setWelcomeOpen: (v: boolean) => void;
+  onSelectExperiment: (id: string) => void;
+  onNavigate: (tab: AppTab) => void;
 }
 
-export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props) {
+export default function CommandPalette({
+  open,
+  onClose,
+  setWelcomeOpen,
+  onSelectExperiment,
+  onNavigate,
+}: Props) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [mounted, setMounted] = useState(false);
@@ -27,14 +36,13 @@ export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props)
   }, [open]);
 
   const items = [
-    ...EXPERIMENT_REGISTRY.map((e) => ({
+    { id: "home", label: "Go to Home", action: () => { onNavigate("home"); onClose(); } },
+    { id: "experiments", label: "Browse all experiments", action: () => { onNavigate("experiments"); onClose(); } },
+    { id: "about", label: "About this app", action: () => { onNavigate("about"); onClose(); } },
+    ...EXPERIMENT_REGISTRY.filter((e) => e.id !== "hero").map((e) => ({
       id: e.id,
-      label: `Go to ${e.label} — ${e.title}`,
-      action: () => {
-        const el = document.getElementById(e.id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        onClose();
-      },
+      label: `Open ${e.label} — ${e.title}`,
+      action: () => { onSelectExperiment(e.id); onClose(); },
     })),
     { id: "welcome", label: "Open Welcome Card", action: () => { setWelcomeOpen(true); onClose(); } },
     { id: "drone", label: "Toggle Ambient Drone Audio", action: () => { window.dispatchEvent(new CustomEvent("toggle-drone")); onClose(); } },
@@ -59,7 +67,7 @@ export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props)
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] p-4 bg-black/65 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] p-4 bg-black/70"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -69,7 +77,7 @@ export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props)
             initial={{ opacity: 0, y: -20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.96 }}
-            className="liquid-glass w-full max-w-xl p-4 rounded-2xl"
+            className="modern-card w-full max-w-xl p-4 rounded-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <input
@@ -77,7 +85,7 @@ export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props)
               value={query}
               onChange={(e) => { setQuery(e.target.value); setActive(0); }}
               placeholder="Type a command or jump to..."
-              className="w-full bg-transparent outline-none text-white placeholder-white/40 text-sm px-2 py-2 border-b border-white/10"
+              className="w-full bg-transparent outline-none text-white placeholder-white/30 text-sm px-2 py-2 border-b border-white/10"
             />
             <div className="mt-2 max-h-72 overflow-y-auto">
               {items.map((it, i) => (
@@ -85,14 +93,14 @@ export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props)
                   key={it.id + i}
                   onClick={it.action}
                   onMouseEnter={() => setActive(i)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition ${i === active ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/5"}`}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition ${i === active ? "bg-white/10 text-white" : "text-white/60 hover:bg-white/5"}`}
                 >
                   {it.label}
                 </button>
               ))}
-              {items.length === 0 && <div className="px-3 py-2 text-sm text-white/40">No results</div>}
+              {items.length === 0 && <div className="px-3 py-2 text-sm text-white/30">No results</div>}
             </div>
-            <div className="mt-2 text-[10px] text-white/40 font-mono px-2">↑↓ navigate • Enter select • Esc close</div>
+            <div className="mt-2 text-[10px] text-white/30 font-mono px-2">↑↓ navigate • Enter select • Esc close</div>
           </motion.div>
         </motion.div>
       )}

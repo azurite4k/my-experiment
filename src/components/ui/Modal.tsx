@@ -42,10 +42,10 @@ export default function Modal({ open, onClose, children, title, layoutId }: Moda
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
+          <div className="absolute inset-0 bg-black/75" onClick={onClose} />
           <motion.div
             layoutId={layoutId}
-            className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-auto liquid-glass p-6"
+            className="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-auto modern-card p-6 rounded-2xl"
             initial={{ scale: 0.92, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.92, opacity: 0 }}
