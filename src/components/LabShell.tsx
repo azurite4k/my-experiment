@@ -6,6 +6,7 @@ import WelcomeModal from "@/components/WelcomeModal";
 import CommandPalette from "@/components/CommandPalette";
 import TelemetryHUD from "@/components/TelemetryHUD";
 import NavPill from "@/components/NavPill";
+import FullscreenButton from "@/components/FullscreenButton";
 
 export default function LabShell({ children }: { children: React.ReactNode }) {
   const [welcomeOpen, setWelcomeOpen] = useState(true);
@@ -32,6 +33,7 @@ export default function LabShell({ children }: { children: React.ReactNode }) {
   return (
     <LayoutGroup id="lab-spatial-morph">
       <NavPill setWelcomeOpen={setWelcomeOpen} onCmdK={() => setCmdOpen(true)} />
+      <FullscreenButton />
       <WelcomeModal open={welcomeOpen} onClose={() => setWelcomeOpen(false)} />
       <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} setWelcomeOpen={setWelcomeOpen} />
       <TelemetryHUD />

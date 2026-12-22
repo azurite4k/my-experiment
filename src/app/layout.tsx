@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,6 +16,18 @@ export const metadata: Metadata = {
   title: "My Experiment",
   description:
     "Pushing browser capabilities through AI-directed creative coding — interactive physics, generative audio, and playable web experiments by azurite4k.",
+  appleWebApp: {
+    capable: true,
+    title: "My Experiment",
+    statusBarStyle: "black-translucent",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#030408",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

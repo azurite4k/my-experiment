@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { HelpCircle, Command } from "lucide-react";
+import { House, FlaskConical, Shuffle, Info, Command } from "lucide-react";
 import { EXPERIMENT_REGISTRY } from "@/experiments/registry";
 
-const SPRING = { type: "spring" as const, stiffness: 340, damping: 32, mass: 0.9 };
+const SPRING = { type: "spring" as const, stiffness: 380, damping: 32, mass: 0.9 };
 
 interface Props {
   setWelcomeOpen: (v: boolean) => void;
@@ -13,145 +13,81 @@ interface Props {
 }
 
 export default function NavPill({ setWelcomeOpen, onCmdK }: Props) {
-  const [active, setActive] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const lockRef = useRef(false);
-  const draggingRef = useRef(false);
+  const [zone, setZone] = useState<"home" | "explore">("home");
 
-  const scrollToSection = (idx: number) => {
-    const id = EXPERIMENT_REGISTRY[idx].id;
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const activate = (idx: number, scroll = true) => {
-    setActive(idx);
-    lockRef.current = true;
-    if (scroll) scrollToSection(idx);
-    // center active tab in dock
-    const el = tabRefs.current[idx];
-    if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    window.setTimeout(() => { lockRef.current = false; }, 900);
-  };
-
-  // scroll sync
   useEffect(() => {
     const onScroll = () => {
-      if (lockRef.current || draggingRef.current) return;
-      const mid = window.scrollY + window.innerHeight * 0.4;
-      let best = 0;
-      let bestDist = Infinity;
-      EXPERIMENT_REGISTRY.forEach((t, i) => {
-        const el = document.getElementById(t.id);
-        if (!el) return;
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        const d = Math.abs(top - mid);
-        if (d < bestDist) { bestDist = d; best = i; }
-      });
-      setActive((prev) => (prev === best ? prev : best));
-      const el = tabRefs.current[best];
-      if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      const grid = document.getElementById("experiments");
+      const trigger = grid
+        ? grid.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.5
+        : Infinity;
+      setZone(window.scrollY >= trigger ? "explore" : "home");
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const indexFromPointer = (clientX: number) => {
-    const track = trackRef.current;
-    if (!track) return active;
-    const rect = track.getBoundingClientRect();
-    const x = clientX - rect.left;
-    let best = 0;
-    let bestDist = Infinity;
-    tabRefs.current.forEach((el, i) => {
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const center = r.left + r.width / 2 - rect.left;
-      const d = Math.abs(center - x);
-      if (d < bestDist) { bestDist = d; best = i; }
-    });
-    return best;
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    draggingRef.current = true;
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-    const idx = indexFromPointer(e.clientX);
-    activate(idx, true);
-  };
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (!draggingRef.current) return;
-    const idx = indexFromPointer(e.clientX);
-    if (idx !== active) activate(idx, true);
-  };
-  const onPointerUp = (e: React.PointerEvent) => {
-    draggingRef.current = false;
-    try { (e.currentTarget as HTMLElement).releasePointerCapture(e.pointerId); } catch {}
+  const jumpRandom = () => {
+    const items = EXPERIMENT_REGISTRY.filter((t) => t.number > 0);
+    const pick = items[Math.floor(Math.random() * items.length)];
+    scrollTo(pick.id);
   };
 
-  const onWheel = (e: React.WheelEvent) => {
-    const track = trackRef.current;
-    if (!track) return;
-    e.preventDefault();
-    track.scrollLeft += e.deltaY * 0.85;
-  };
+  const tabs = [
+    { id: "home", label: "Home", icon: House, action: () => scrollTo("hero"), active: zone === "home" },
+    { id: "explore", label: "Explore", icon: FlaskConical, action: () => scrollTo("experiments"), active: zone === "explore" },
+    { id: "random", label: "Random", icon: Shuffle, action: jumpRandom, active: false },
+    { id: "about", label: "About", icon: Info, action: () => setWelcomeOpen(true), active: false },
+  ];
 
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-[580px]">
+    <div className="fixed left-1/2 -translate-x-1/2 float-bottom-nav z-50 w-[94vw] max-w-[420px]">
       <motion.div
         layoutId="lab-dock-shell"
-        className="glass-pill rounded-full h-12 flex items-center px-2 gap-1 select-none touch-none"
         transition={SPRING}
+        className="nav-glass rounded-[28px] h-[68px] flex items-center px-2 gap-1 select-none"
       >
-        <button
-          onClick={() => setWelcomeOpen(true)}
-          className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition"
-          aria-label="Lab info"
-        >
-          <HelpCircle size={16} />
-        </button>
-
-        <div
-          ref={trackRef}
-          onWheel={onWheel}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-          className="flex-1 overflow-x-auto no-scrollbar relative flex items-center gap-1 px-1 touch-pan-x cursor-grab active:cursor-grabbing"
-        >
-          {EXPERIMENT_REGISTRY.map((t, i) => (
-            <button
-              key={t.id}
-              ref={(el) => { tabRefs.current[i] = el; }}
-              onClick={() => activate(i, true)}
-              className="relative shrink-0 whitespace-nowrap px-3 py-1.5 text-sm font-medium rounded-full"
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            onClick={tab.action}
+            aria-label={tab.label}
+            aria-current={tab.active ? "true" : undefined}
+            className="relative flex-1 h-full flex flex-col items-center justify-center gap-1 rounded-2xl outline-none"
+          >
+            {tab.active && (
+              <motion.div
+                layoutId="nav-active-tab"
+                className="absolute inset-0 rounded-2xl bg-white/10 border border-white/15"
+                style={{ boxShadow: "inset 0 1px 1px rgba(255,255,255,0.18)" }}
+                transition={SPRING}
+              />
+            )}
+            <tab.icon
+              size={19}
+              className={`relative transition-colors ${tab.active ? "text-cyan-300" : "text-white/55"}`}
+            />
+            <span
+              className={`relative text-[10px] font-medium leading-none transition-colors ${tab.active ? "text-white" : "text-white/50"}`}
             >
-              {active === i && (
-                <motion.div
-                  layoutId="active-nav-pill"
-                  className="absolute inset-0 rounded-full"
-                  style={{
-                    background: "linear-gradient(135deg, rgba(99,102,241,0.55), rgba(34,211,238,0.35))",
-                    boxShadow: "inset 0 1px 1px rgba(255,255,255,0.35), 0 0 24px rgba(99,102,241,0.45)",
-                    border: "1px solid rgba(255,255,255,0.25)",
-                  }}
-                  transition={SPRING}
-                />
-              )}
-              <span className="relative shrink-0 whitespace-nowrap select-none">{t.label}</span>
-            </button>
-          ))}
-        </div>
+              {tab.label}
+            </span>
+          </button>
+        ))}
+
+        <div className="w-px h-8 bg-white/10 mx-1 shrink-0" />
 
         <button
           onClick={onCmdK}
-          className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center hover:bg-white/10 transition text-xs font-mono"
+          className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-white/55 hover:bg-white/10 hover:text-white transition"
           aria-label="Command palette"
         >
-          <Command size={14} />
+          <Command size={16} />
         </button>
       </motion.div>
     </div>

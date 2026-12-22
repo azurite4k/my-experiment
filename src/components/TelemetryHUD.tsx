@@ -104,7 +104,7 @@ export default function TelemetryHUD() {
   }, [toggleDrone]);
 
   return (
-    <div className="fixed bottom-4 right-4 z-40">
+    <div className="fixed float-top-right float-right z-40">
       <div className="glass-pill px-3 py-2 rounded-full flex items-center gap-3 text-xs font-mono text-white/80">
         <span>{fps} FPS</span>
         <span className="text-white/40">|</span>
