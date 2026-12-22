@@ -208,14 +208,14 @@ export default function Exp18() {
         <GlassCard className="relative w-full overflow-hidden mb-6" style={{ aspectRatio: "16 / 7" }}>
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-crosshair" />
           <div className="absolute top-3 right-3 flex gap-2 z-10">
-            <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-            <button onClick={() => setAutoSwirl((v) => !v)} className={`glass-pill px-3 py-1.5 text-xs ${autoSwirl ? "ring-2 ring-cyan-400" : ""}`}>Auto-Swirl</button>
+            <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+            <button onClick={() => setAutoSwirl((v) => !v)} className={`modern-pill px-3 py-1.5 text-xs ${autoSwirl ? "ring-2 ring-cyan-400" : ""}`}>Auto-Swirl</button>
           </div>
         </GlassCard>
         <div className="grid md:grid-cols-2 gap-6">
           <GlassCard className="p-5">
             <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-            <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
+            <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
           </GlassCard>
           <GlassCard className="p-5">
             <h3 className="font-semibold mb-3 text-sm">Controls</h3>
@@ -225,7 +225,7 @@ export default function Exp18() {
             <input type="range" min={0.9} max={0.999} step={0.001} value={dissipation} onChange={(e) => setDissipation(+e.target.value)} className="w-full" />
             <div className="flex gap-2 mt-3">
               {["Cyan", "Magenta", "Gold"].map((p, i) => (
-                <button key={p} onClick={() => setPalette(i)} className={`liquid-glass px-3 py-1.5 rounded-full text-xs font-medium ${palette === i ? "ring-2 ring-cyan-400" : ""}`}>{p}</button>
+                <button key={p} onClick={() => setPalette(i)} className={`modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium ${palette === i ? "ring-2 ring-cyan-400" : ""}`}>{p}</button>
               ))}
             </div>
           </GlassCard>

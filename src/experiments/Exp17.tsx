@@ -204,24 +204,24 @@ export default function Exp17() {
           <div className="flex flex-col gap-4">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
             </GlassCard>
             <GlassCard className="p-5">
               <h3 className="font-semibold mb-3 text-sm">Presets</h3>
               <div className="flex flex-wrap gap-2 mb-3">
-                <button onClick={() => { const c = (window as any).__exp17; if (c) c.clear(); }} className="liquid-glass px-3 py-1.5 rounded-full text-xs font-medium">Clear</button>
-                <button onClick={() => { const c = (window as any).__exp17; if (c) c.randomSoup(); }} className="liquid-glass px-3 py-1.5 rounded-full text-xs font-medium">Random Soup</button>
-                <button onClick={() => { const c = (window as any).__exp17; if (c) c.gosper(); }} className="liquid-glass px-3 py-1.5 rounded-full text-xs font-medium">Gosper Gun</button>
-                <button onClick={() => { const c = (window as any).__exp17; if (c) c.pulsar(); }} className="liquid-glass px-3 py-1.5 rounded-full text-xs font-medium">Pulsar</button>
-                <button onClick={() => { const c = (window as any).__exp17; if (c) c.lwss(); }} className="liquid-glass px-3 py-1.5 rounded-full text-xs font-medium">LWSS Fleet</button>
+                <button onClick={() => { const c = (window as any).__exp17; if (c) c.clear(); }} className="modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium">Clear</button>
+                <button onClick={() => { const c = (window as any).__exp17; if (c) c.randomSoup(); }} className="modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium">Random Soup</button>
+                <button onClick={() => { const c = (window as any).__exp17; if (c) c.gosper(); }} className="modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium">Gosper Gun</button>
+                <button onClick={() => { const c = (window as any).__exp17; if (c) c.pulsar(); }} className="modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium">Pulsar</button>
+                <button onClick={() => { const c = (window as any).__exp17; if (c) c.lwss(); }} className="modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium">LWSS Fleet</button>
               </div>
               <label className="block text-xs text-white/60 mb-1">Simulation Speed</label>
               <input type="range" min={1} max={60} step={1} value={speed} onChange={(e) => setSpeed(+e.target.value)} className="w-full" />
               <div className="flex gap-2 mt-3">
-                <button onClick={() => setRunning((v) => !v)} className="flex-1 liquid-glass px-3 py-2 rounded-full text-xs font-medium flex items-center justify-center gap-1">
+                <button onClick={() => setRunning((v) => !v)} className="flex-1 modern-button-ghost px-3 py-2 rounded-full text-xs font-medium flex items-center justify-center gap-1">
                   {running ? <Pause size={14} /> : <Play size={14} />} {running ? "Pause" : "Play"}
                 </button>
-                <button onClick={step} className="flex-1 liquid-glass px-3 py-2 rounded-full text-xs font-medium">Step</button>
+                <button onClick={step} className="flex-1 modern-button-ghost px-3 py-2 rounded-full text-xs font-medium">Step</button>
               </div>
             </GlassCard>
           </div>
@@ -229,8 +229,8 @@ export default function Exp17() {
             <GlassCard className="relative h-[420px] md:h-[480px] overflow-hidden relative isolate">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-crosshair" />
               <div className="absolute top-3 right-3 flex gap-2">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-                <button onClick={() => { const c = (window as any).__exp17; if (c) c.clear(); }} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+                <button onClick={() => { const c = (window as any).__exp17; if (c) c.clear(); }} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
               </div>
             </GlassCard>
           </div>

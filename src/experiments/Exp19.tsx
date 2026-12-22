@@ -137,21 +137,21 @@ export default function Exp19() {
             <GlassCard className="relative h-[420px] md:h-[480px] overflow-hidden relative isolate">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
               <div className="absolute top-3 right-3 flex gap-2">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-                <button onClick={() => {}} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+                <button onClick={() => {}} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
               </div>
             </GlassCard>
           </div>
           <div className="flex flex-col gap-4">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">Inspect Idea & Tech</motion.button>
             </GlassCard>
             <GlassCard className="p-5">
               <h3 className="font-semibold mb-3 text-sm">Preset Patterns</h3>
               <div className="flex flex-wrap gap-2 mb-3">
                 {["Spirograph", "Lissajous", "Rose"].map((p) => (
-                  <button key={p} onClick={() => setPreset(p)} className={`liquid-glass px-3 py-1.5 rounded-full text-xs font-medium ${preset === p ? "ring-2 ring-cyan-400" : ""}`}>{p}</button>
+                  <button key={p} onClick={() => setPreset(p)} className={`modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium ${preset === p ? "ring-2 ring-cyan-400" : ""}`}>{p}</button>
                 ))}
               </div>
               <label className="block text-xs text-white/60 mb-1">Frequency Ratio X:Y</label>

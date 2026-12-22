@@ -350,7 +350,7 @@ export default function Exp02() {
           <div className="flex flex-col gap-4 order-2 md:order-1">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">
                 Inspect Idea & Tech
               </motion.button>
             </GlassCard>
@@ -358,13 +358,13 @@ export default function Exp02() {
               <h3 className="font-semibold mb-3 text-sm">Waveform</h3>
               <div className="flex flex-wrap gap-1 mb-3">
                 {["Sine", "Triangle", "Sawtooth", "Warm Pad"].map((w) => (
-                  <button key={w} onClick={() => setWaveform(w)} className={`px-2 py-1 rounded-full text-[10px] liquid-glass ${waveform === w ? "ring-1 ring-cyan-400" : ""}`}>{w}</button>
+                  <button key={w} onClick={() => setWaveform(w)} className={`px-2 py-1 rounded-full text-[10px] modern-button-ghost ${waveform === w ? "ring-1 ring-cyan-400" : ""}`}>{w}</button>
                 ))}
               </div>
               <h3 className="font-semibold mb-3 text-sm">Scale</h3>
               <div className="flex flex-wrap gap-1 mb-3">
                 {Object.keys(SCALES).map((s) => (
-                  <button key={s} onClick={() => setScaleName(s)} className={`px-2 py-1 rounded-full text-[10px] liquid-glass ${scaleName === s ? "ring-1 ring-cyan-400" : ""}`}>{s}</button>
+                  <button key={s} onClick={() => setScaleName(s)} className={`px-2 py-1 rounded-full text-[10px] modern-button-ghost ${scaleName === s ? "ring-1 ring-cyan-400" : ""}`}>{s}</button>
                 ))}
               </div>
               <h3 className="font-semibold mb-3 text-sm">Stereo Delay / Echo</h3>
@@ -375,7 +375,7 @@ export default function Exp02() {
                   <button
                     key={i}
                     onClick={() => { if (muted) unlock(); playNote(f, 0.7, i); }}
-                    className={`liquid-glass aspect-square rounded-xl flex flex-col items-center justify-center text-sm font-mono hover:scale-105 transition-transform relative overflow-hidden ${activePads[i] ? "ring-2 ring-cyan-400 shadow-[0_0_24px_rgba(34,211,238,0.6)]" : ""}`}
+                    className={`modern-button-ghost aspect-square rounded-xl flex flex-col items-center justify-center text-sm font-mono hover:scale-105 transition-transform relative overflow-hidden ${activePads[i] ? "ring-2 ring-cyan-400 shadow-[0_0_24px_rgba(34,211,238,0.6)]" : ""}`}
                   >
                     <span className="text-xs text-white/50">{NOTE_NAMES[i]}</span>
                     <span className="text-lg font-bold">{i + 1}</span>
@@ -393,10 +393,10 @@ export default function Exp02() {
                 ))}
               </div>
               <div className="flex gap-2 mt-4">
-                <button onClick={() => setAuto((a) => !a)} className={`flex-1 liquid-glass px-3 py-2 rounded-full text-xs font-medium ${auto ? "ring-2 ring-cyan-400" : ""}`}>
+                <button onClick={() => setAuto((a) => !a)} className={`flex-1 modern-button-ghost px-3 py-2 rounded-full text-xs font-medium ${auto ? "ring-2 ring-cyan-400" : ""}`}>
                   Auto Hypnotic Arpeggio
                 </button>
-                <button onClick={toggleMute} className="flex-1 liquid-glass px-3 py-2 rounded-full text-xs font-medium flex items-center justify-center gap-1">
+                <button onClick={toggleMute} className="flex-1 modern-button-ghost px-3 py-2 rounded-full text-xs font-medium flex items-center justify-center gap-1">
                   {muted ? <VolumeX size={14} /> : <Volume2 size={14} />} {muted ? "Unlock Audio" : "Mute"}
                 </button>
               </div>
@@ -407,8 +407,8 @@ export default function Exp02() {
             <GlassCard className="relative h-[420px] md:h-[480px] overflow-hidden relative isolate">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
               <div className="absolute top-3 right-3 flex gap-2">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-                <button onClick={() => { activeNotesRef.current.clear(); }} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+                <button onClick={() => { activeNotesRef.current.clear(); }} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
               </div>
             </GlassCard>
           </div>

@@ -170,8 +170,8 @@ export default function Exp04() {
                 </motion.div>
               </div>
               <div className="absolute top-3 right-3 flex gap-2 z-10">
-                <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-                <button onClick={() => { dragX.set(0); }} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
+                <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+                <button onClick={() => { dragX.set(0); }} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Reset</button>
               </div>
             </GlassCard>
           </div>
@@ -179,7 +179,7 @@ export default function Exp04() {
           <div className="flex flex-col gap-4">
             <GlassCard className="p-5">
               <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">
+              <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">
                 Inspect Idea & Tech
               </motion.button>
             </GlassCard>
@@ -193,7 +193,7 @@ export default function Exp04() {
                 onPointerDown={() => { overdriveRef.current = true; setWarp(true); }}
                 onPointerUp={() => { overdriveRef.current = false; setWarp(false); }}
                 onPointerLeave={() => { overdriveRef.current = false; setWarp(false); }}
-                className={`mt-3 w-full liquid-glass px-4 py-2 rounded-full text-sm font-medium ${warp ? "ring-2 ring-cyan-400" : ""}`}
+                className={`mt-3 w-full modern-button-ghost px-4 py-2 rounded-full text-sm font-medium ${warp ? "ring-2 ring-cyan-400" : ""}`}
               >
                 Engage Warp Drive
               </button>

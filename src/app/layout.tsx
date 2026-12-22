@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       style={{ colorScheme: "dark" }}
     >
-      <body className="min-h-full flex flex-col bg-[#030408] text-[#e6e8f2]">
+      <body className="min-h-full flex flex-col bg-[#0a0a0f] text-[#f4f4f5]">
         {children}
       </body>
     </html>

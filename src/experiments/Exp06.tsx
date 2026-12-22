@@ -227,18 +227,18 @@ export default function Exp06() {
         <GlassCard className="relative w-full overflow-hidden mb-6 relative isolate" style={{ aspectRatio: "16 / 7" }}>
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-crosshair touch-none" />
           <div className="absolute top-3 right-3 flex gap-2 z-10">
-            <button onClick={() => setFullscreen(true)} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
-            <button onClick={() => resetRef.current()} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Clear</button>
+            <button onClick={() => setFullscreen(true)} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Maximize2 size={12} /> Expand</button>
+            <button onClick={() => resetRef.current()} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><RotateCcw size={12} /> Clear</button>
           </div>
           <div className="absolute top-3 left-3 z-10 flex gap-2">
-            <button onClick={() => { const fn = (window as unknown as { __exp06_seedburst?: () => void }).__exp06_seedburst; if (fn) fn(); }} className="glass-pill px-3 py-1.5 text-xs flex items-center gap-1"><Droplets size={12} /> Seed Burst</button>
+            <button onClick={() => { const fn = (window as unknown as { __exp06_seedburst?: () => void }).__exp06_seedburst; if (fn) fn(); }} className="modern-pill px-3 py-1.5 text-xs flex items-center gap-1"><Droplets size={12} /> Seed Burst</button>
           </div>
         </GlassCard>
 
         <div className="grid md:grid-cols-2 gap-6">
           <GlassCard className="p-5">
             <p className="text-white/70 text-sm leading-relaxed">{META.concept}</p>
-            <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 liquid-glass px-4 py-2 rounded-full text-sm font-medium">
+            <motion.button layoutId={`inspect-${META.id}`} onClick={() => setInspect(true)} className="mt-4 modern-button-ghost px-4 py-2 rounded-full text-sm font-medium">
               Inspect Idea & Tech
             </motion.button>
             <div className="mt-4 text-xs text-white/50">
@@ -249,7 +249,7 @@ export default function Exp06() {
             <h3 className="font-semibold mb-3 text-sm">Chemical Presets</h3>
             <div className="flex flex-wrap gap-2 mb-4">
               {Object.keys(PRESETS).map((p) => (
-                <button key={p} onClick={() => { setPreset(p); setF(PRESETS[p].f); setK(PRESETS[p].k); }} className={`liquid-glass px-3 py-1.5 rounded-full text-xs font-medium ${preset === p ? "ring-2 ring-cyan-400" : ""}`}>
+                <button key={p} onClick={() => { setPreset(p); setF(PRESETS[p].f); setK(PRESETS[p].k); }} className={`modern-button-ghost px-3 py-1.5 rounded-full text-xs font-medium ${preset === p ? "ring-2 ring-cyan-400" : ""}`}>
                   {p}
                 </button>
               ))}

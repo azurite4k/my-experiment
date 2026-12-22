@@ -29,13 +29,11 @@ export default function NavPill({ setWelcomeOpen, onCmdK }: Props) {
     setActive(idx);
     lockRef.current = true;
     if (scroll) scrollToSection(idx);
-    // center active tab in dock
     const el = tabRefs.current[idx];
     if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     window.setTimeout(() => { lockRef.current = false; }, 900);
   };
 
-  // scroll sync
   useEffect(() => {
     const onScroll = () => {
       if (lockRef.current || draggingRef.current) return;
@@ -102,8 +100,9 @@ export default function NavPill({ setWelcomeOpen, onCmdK }: Props) {
     <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-[580px]">
       <motion.div
         layoutId="lab-dock-shell"
-        className="glass-pill rounded-full h-12 flex items-center px-2 gap-1 select-none touch-none"
+        className="modern-pill rounded-full h-12 flex items-center px-2 gap-1 select-none touch-none"
         transition={SPRING}
+        style={{ background: "var(--bg-secondary)", border: "1px solid var(--border-subtle)" }}
       >
         <button
           onClick={() => setWelcomeOpen(true)}
@@ -134,9 +133,8 @@ export default function NavPill({ setWelcomeOpen, onCmdK }: Props) {
                   layoutId="active-nav-pill"
                   className="absolute inset-0 rounded-full"
                   style={{
-                    background: "linear-gradient(135deg, rgba(99,102,241,0.55), rgba(34,211,238,0.35))",
-                    boxShadow: "inset 0 1px 1px rgba(255,255,255,0.35), 0 0 24px rgba(99,102,241,0.45)",
-                    border: "1px solid rgba(255,255,255,0.25)",
+                    background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                    boxShadow: "0 2px 8px rgba(99,102,241,0.4)",
                   }}
                   transition={SPRING}
                 />
