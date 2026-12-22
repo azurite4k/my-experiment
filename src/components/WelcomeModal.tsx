@@ -8,9 +8,10 @@ import { createPortal } from "react-dom";
 interface Props {
   open: boolean;
   onClose: () => void;
+  onEnter: () => void;
 }
 
-export default function WelcomeModal({ open, onClose }: Props) {
+export default function WelcomeModal({ open, onClose, onEnter }: Props) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -60,7 +61,7 @@ export default function WelcomeModal({ open, onClose }: Props) {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={onClose}
+              onClick={() => { onClose(); onEnter(); }}
               className="mt-6 modern-button px-6 py-3 w-full"
             >
               Enter Experiment Lab →

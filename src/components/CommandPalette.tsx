@@ -4,14 +4,23 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 import { EXPERIMENT_REGISTRY } from "@/experiments/registry";
+import type { AppTab } from "@/components/BottomNav";
 
 interface Props {
   open: boolean;
   onClose: () => void;
   setWelcomeOpen: (v: boolean) => void;
+  onSelectExperiment: (id: string) => void;
+  onNavigate: (tab: AppTab) => void;
 }
 
-export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props) {
+export default function CommandPalette({
+  open,
+  onClose,
+  setWelcomeOpen,
+  onSelectExperiment,
+  onNavigate,
+}: Props) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [mounted, setMounted] = useState(false);
@@ -27,14 +36,13 @@ export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props)
   }, [open]);
 
   const items = [
-    ...EXPERIMENT_REGISTRY.map((e) => ({
+    { id: "home", label: "Go to Home", action: () => { onNavigate("home"); onClose(); } },
+    { id: "experiments", label: "Browse all experiments", action: () => { onNavigate("experiments"); onClose(); } },
+    { id: "about", label: "About this app", action: () => { onNavigate("about"); onClose(); } },
+    ...EXPERIMENT_REGISTRY.filter((e) => e.id !== "hero").map((e) => ({
       id: e.id,
-      label: `Go to ${e.label} — ${e.title}`,
-      action: () => {
-        const el = document.getElementById(e.id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        onClose();
-      },
+      label: `Open ${e.label} — ${e.title}`,
+      action: () => { onSelectExperiment(e.id); onClose(); },
     })),
     { id: "welcome", label: "Open Welcome Card", action: () => { setWelcomeOpen(true); onClose(); } },
     { id: "drone", label: "Toggle Ambient Drone Audio", action: () => { window.dispatchEvent(new CustomEvent("toggle-drone")); onClose(); } },
