@@ -1,6 +1,7 @@
 import AmbientBackground from "@/components/AmbientBackground";
 import LabShell from "@/components/LabShell";
 import Hero from "@/components/Hero";
+import ExperimentShowcase from "@/components/ExperimentShowcase";
 import Footer from "@/components/Footer";
 import Exp01 from "@/experiments/Exp01";
 import Exp02 from "@/experiments/Exp02";
@@ -29,6 +30,7 @@ export default function Home() {
       <main className="relative min-h-screen">
         <AmbientBackground />
         <Hero />
+        <ExperimentShowcase />
         <Exp01 />
         <Exp02 />
         <Exp03 />

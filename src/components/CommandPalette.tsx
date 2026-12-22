@@ -59,7 +59,7 @@ export default function CommandPalette({ open, onClose, setWelcomeOpen }: Props)
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] p-4 bg-black/65 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] p-4 bg-black/70"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
